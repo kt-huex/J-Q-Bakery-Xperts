@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J &amp; Q Bakery Xperts | Freshly Baked &middot; Pasir Ris, Singapore</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #6b7f5e;
+    --lavender: #9b8fc4;
+    --lav-light: #e8e4f5;
+    --cream: #faf8f3;
+    --warm: #f3f0e8;
+    --deep: #2a1f3d;
+    --brown: #4a3728;
+    --muted: #7a6e6a;
+    --white: #ffffff;
+    --gold: #c4a85e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--cream); color: var(--brown); overflow-x: hidden; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(250,248,243,0.95); backdrop-filter: blur(10px); padding: 16px 48px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(155,143,196,0.2); }
+  .nav-logo { font-family: 'Fraunces', serif; font-size: 1.3rem; color: var(--deep); }
+  .nav-logo span { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lavender); font-style: normal; }
+  .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--lavender); }
+  .nav-cta { background: var(--lavender) !important; color: var(--white) !important; padding: 10px 20px; border-radius: 4px; }
+  .nav-cta:hover { background: var(--deep) !important; }
+
+  .hero { min-height: 100vh; background: var(--lav-light); display: flex; align-items: center; padding: 120px 48px 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(60deg, rgba(155,143,196,0.05) 0px, rgba(155,143,196,0.05) 1px, transparent 1px, transparent 50px); }
+  .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 80px; background: var(--cream); clip-path: ellipse(55% 100% at 50% 100%); }
+  .hero-content { position: relative; z-index: 2; max-width: 660px; animation: fadeUp 0.9s ease forwards; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--lavender); color: var(--white); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding: 6px 14px; border-radius: 30px; margin-bottom: 24px; }
+  .hero h1 { font-family: 'Fraunces', serif; font-size: clamp(3rem, 7vw, 5.5rem); color: var(--deep); line-height: 1.0; margin-bottom: 24px; }
+  .hero h1 em { font-style: italic; color: var(--lavender); display: block; }
+  .hero-desc { font-size: 1rem; color: var(--muted); line-height: 1.8; max-width: 480px; margin-bottom: 40px; font-weight: 300; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+  .btn-primary { background: var(--lavender); color: var(--white); padding: 14px 28px; border-radius: 4px; text-decoration: none; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.2s; }
+  .btn-primary:hover { background: var(--deep); transform: translateY(-2px); }
+  .btn-ghost { border: 2px solid rgba(155,143,196,0.4); color: var(--deep); padding: 14px 28px; border-radius: 4px; text-decoration: none; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.2s; }
+  .btn-ghost:hover { border-color: var(--lavender); color: var(--lavender); }
+  .hero-stats { display: flex; gap: 32px; align-items: center; flex-wrap: wrap; }
+  .hstat-num { font-family: 'Fraunces', serif; font-size: 1.8rem; color: var(--lavender); line-height: 1; }
+  .hstat-label { font-size: 0.62rem; color: var(--muted); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 3px; }
+  .hstat-sep { width: 1px; height: 32px; background: rgba(155,143,196,0.25); }
+
+  .badges { background: var(--deep); padding: 18px 48px; display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
+  .badge-item { display: flex; align-items: center; gap: 10px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.75); }
+  .badge-icon { font-size: 1rem; }
+
+  .about { padding: 100px 48px; background: var(--cream); }
+  .about-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .section-tag { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lavender); margin-bottom: 16px; }
+  .section-title { font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); color: var(--deep); line-height: 1.15; margin-bottom: 24px; }
+  .section-title em { font-style: italic; color: var(--lavender); }
+  .about p { font-size: 0.95rem; color: var(--muted); line-height: 1.85; font-weight: 300; margin-bottom: 16px; }
+  .highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+  .hl { background: var(--lav-light); border-radius: 6px; padding: 16px; border-left: 3px solid var(--lavender); }
+  .hl-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--deep); margin-bottom: 4px; }
+  .hl-text { font-size: 0.8rem; color: var(--muted); font-weight: 300; }
+
+  .flavour-card { background: var(--lav-light); border-radius: 12px; padding: 32px; }
+  .flavour-card h3 { font-family: 'Fraunces', serif; font-size: 1.2rem; color: var(--deep); margin-bottom: 16px; font-style: italic; }
+  .flavour-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ftag { background: var(--white); border: 1px solid rgba(155,143,196,0.3); color: var(--deep); font-size: 0.72rem; font-weight: 600; padding: 6px 14px; border-radius: 20px; transition: all 0.2s; }
+  .ftag:hover { background: var(--lavender); color: var(--white); border-color: var(--lavender); }
+
+  .menu-section { padding: 100px 48px; background: var(--warm); }
+  .menu-header { text-align: center; margin-bottom: 56px; }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
+  .menu-card { background: var(--white); border-radius: 10px; padding: 28px; box-shadow: 0 2px 16px rgba(42,31,61,0.05); border-top: 3px solid transparent; transition: all 0.25s; }
+  .menu-card:hover { border-color: var(--lavender); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(42,31,61,0.1); }
+  .mc-badge { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); background: var(--sage); padding: 3px 10px; border-radius: 20px; display: inline-block; margin-bottom: 12px; }
+  .mc-name { font-family: 'Fraunces', serif; font-size: 1.2rem; color: var(--deep); margin-bottom: 8px; }
+  .mc-flavours { font-size: 0.78rem; color: var(--muted); font-weight: 300; line-height: 1.5; margin-bottom: 12px; }
+  .mc-price { font-size: 1rem; font-weight: 700; color: var(--lavender); }
+
+  .reviews { padding: 100px 48px; background: var(--lav-light); }
+  .reviews-header { text-align: center; margin-bottom: 56px; }
+  .rating-row { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 20px; }
+  .rating-big { font-family: 'Fraunces', serif; font-size: 5rem; color: var(--lavender); line-height: 1; }
+  .stars { color: var(--lavender); font-size: 1.2rem; letter-spacing: 3px; }
+  .rating-count { font-size: 0.72rem; color: var(--muted); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1100px; margin: 0 auto; }
+  .review-card { background: var(--white); padding: 28px; border-radius: 10px; box-shadow: 0 2px 16px rgba(42,31,61,0.05); transition: transform 0.2s; }
+  .review-card:hover { transform: translateY(-4px); }
+  .review-stars { color: var(--lavender); font-size: 0.85rem; margin-bottom: 12px; }
+  .review-text { font-size: 0.9rem; color: var(--brown); line-height: 1.7; margin-bottom: 16px; font-style: italic; }
+  .review-author { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lavender); }
+  .review-date { color: var(--muted); font-weight: 400; }
+
+  .visit { padding: 100px 48px; background: var(--cream); }
+  .visit-header { text-align: center; margin-bottom: 56px; }
+  .visit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1100px; margin: 0 auto; }
+  .visit-card { background: var(--white); padding: 28px 20px; border-radius: 10px; text-align: center; box-shadow: 0 2px 12px rgba(42,31,61,0.04); transition: all 0.2s; border-bottom: 3px solid transparent; }
+  .visit-card:hover { border-color: var(--lavender); transform: translateY(-4px); }
+  .visit-icon { font-size: 1.8rem; margin-bottom: 12px; }
+  .visit-card h4 { font-family: 'Fraunces', serif; font-size: 1rem; color: var(--deep); margin-bottom: 10px; }
+  .visit-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+  .visit-card a { color: var(--lavender); text-decoration: none; font-weight: 700; }
+
+  .cta-band { padding: 80px 48px; background: var(--deep); text-align: center; }
+  .cta-band h2 { font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 4vw, 3rem); color: var(--white); margin-bottom: 12px; }
+  .cta-band h2 em { font-style: italic; color: var(--lavender); }
+  .cta-band p { color: rgba(255,255,255,0.5); margin-bottom: 32px; font-weight: 300; }
+  .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-outline { border: 2px solid rgba(155,143,196,0.4); color: rgba(255,255,255,0.7); padding: 14px 28px; border-radius: 4px; text-decoration: none; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.2s; }
+  .btn-outline:hover { border-color: var(--lavender); color: var(--lavender); }
+
+  footer { background: #1a1228; padding: 40px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .footer-logo { font-family: 'Fraunces', serif; font-size: 1.1rem; color: var(--white); }
+  .footer-logo span { color: var(--lavender); font-style: italic; }
+  .footer-copy { font-size: 0.7rem; color: rgba(255,255,255,0.3); }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { font-size: 0.7rem; color: rgba(255,255,255,0.35); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--lavender); }
+
+  @media (max-width: 900px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .hero, .about, .menu-section, .reviews, .visit, .cta-band { padding: 72px 20px; }
+    .hero { padding-top: 100px; }
+    .about-inner { grid-template-columns: 1fr; gap: 40px; }
+    .reviews-grid, .visit-grid { grid-template-columns: 1fr; }
+    footer { padding: 28px 20px; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">J &amp; Q Bakery Xperts<span>&#x1F370; Bakes With Lots Of Loves &middot; Pasir Ris</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="tel:+6590620540" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">&#x1F370; Women-Owned &middot; Pasir Ris &middot; Singapore</div>
+    <h1>Freshly Baked,<br><em>with lots of love.</em></h1>
+    <p class="hero-desc">J &amp; Q Bakery Xperts brings you artisan brownies, cookies, cupcakes, banana cakes and tiramisu &mdash; all freshly baked with bold flavours and beautiful presentation. Perfect for gifting, events and everyday treats.</p>
+    <div class="hero-actions">
+      <a href="tel:+6590620540" class="btn-primary">&#128222; Call to Order</a>
+      <a href="#menu" class="btn-ghost">View Menu</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-num">4.9&#9733;</div><div class="hstat-label">Google Rating</div></div>
+      <div class="hstat-sep"></div>
+      <div class="hstat"><div class="hstat-num">28</div><div class="hstat-label">Reviews</div></div>
+      <div class="hstat-sep"></div>
+      <div class="hstat"><div class="hstat-num">100%</div><div class="hstat-label">Freshly Baked</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="badges">
+  <div class="badge-item"><span class="badge-icon">&#9792;&#65039;</span> Women-Owned Business</div>
+  <div class="badge-item"><span class="badge-icon">&#127752;</span> LGBTQ+ Friendly</div>
+  <div class="badge-item"><span class="badge-icon">&#127850;</span> Freshly Baked to Order</div>
+  <div class="badge-item"><span class="badge-icon">&#128230;</span> Delivery Available</div>
+</div>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div>
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">Baking happiness, <em>one tray at a time</em></h2>
+      <p>J &amp; Q Bakery Xperts is a passion-driven home bakery based in Pasir Ris. Founded by women who love to bake, every item is made fresh with quality ingredients and genuine care &mdash; from rich fudgy brownies to delicate tiramisu.</p>
+      <p>Whether you're stocking up for a birthday, ordering for a corporate event, or simply treating yourself, J &amp; Q has something for everyone &mdash; and in flavours you won't find anywhere else.</p>
+      <div class="highlights">
+        <div class="hl"><div class="hl-title">&#127850; Best Seller</div><div class="hl-text">Brownies Series &mdash; 7+ flavours</div></div>
+        <div class="hl"><div class="hl-title">&#127881; Great for Events</div><div class="hl-text">Catering &amp; wholesale available</div></div>
+        <div class="hl"><div class="hl-title">&#128230; Delivery</div><div class="hl-text">No-contact delivery available</div></div>
+        <div class="hl"><div class="hl-title">&#127381; Gift-Ready</div><div class="hl-text">Beautiful packaging for any occasion</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="section-tag">Available Flavours</div>
+      <div class="flavour-card">
+        <h3>Mix and match across any item</h3>
+        <div class="flavour-tags">
+          <span class="ftag">Chocolate</span>
+          <span class="ftag">Matcha</span>
+          <span class="ftag">Peppermint</span>
+          <span class="ftag">Orange</span>
+          <span class="ftag">Lemon</span>
+          <span class="ftag">Blueberry</span>
+          <span class="ftag">Strawberry</span>
+          <span class="ftag">Cornflakes</span>
+          <span class="ftag">&amp; More!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <div class="section-tag">Our Menu</div>
+    <h2 class="section-title">Something <em>for every craving</em></h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="mc-badge">&#9733; Best Seller</div>
+      <div class="mc-name">Brownies Series</div>
+      <div class="mc-flavours">8&quot; &times; 8&quot; tray &mdash; Chocolate, Matcha, Peppermint, Orange, Lemon, Blueberry, Strawberry &amp; more</div>
+      <div class="mc-price">$24.90 SGD per piece</div>
+    </div>
+    <div class="menu-card">
+      <div class="mc-name">Cookies Series</div>
+      <div class="mc-flavours">800g &mdash; Chocolate, Matcha, Peppermint, Orange, Lemon, Blueberry, Strawberry &amp; more</div>
+      <div class="mc-price">$19.90 SGD per piece</div>
+    </div>
+    <div class="menu-card">
+      <div class="mc-name">Mini Cupcake Series</div>
+      <div class="mc-flavours">20 pcs per box &mdash; Chocolate, Matcha, Peppermint, Orange, Lemon, Blueberry, Strawberry &amp; more</div>
+      <div class="mc-price">$18.90 SGD per box</div>
+    </div>
+    <div class="menu-card">
+      <div class="mc-name">Banana Cake Series</div>
+      <div class="mc-flavours">Chocolate, Matcha, Peppermint, Orange, Lemon, Blueberry, Strawberry &amp; more</div>
+      <div class="mc-price">1 pkt &mdash; $10 &nbsp;&middot;&nbsp; 2 pkt &mdash; $17.90</div>
+    </div>
+    <div class="menu-card">
+      <div class="mc-name">Tiramisu Series</div>
+      <div class="mc-flavours">Chocolate, Matcha, Peppermint, Orange, Lemon, Blueberry, Strawberry &amp; more</div>
+      <div class="mc-price">$20.90 SGD per tray</div>
+    </div>
+    <div class="menu-card">
+      <div class="mc-name">Custom &amp; Wholesale Orders</div>
+      <div class="mc-flavours">Catering for events, birthdays &amp; corporate orders welcome. Contact us for pricing and availability.</div>
+      <div class="mc-price">Call or WhatsApp us</div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="reviews-header">
+    <div class="section-tag">What People Say</div>
+    <h2 class="section-title">Baked with love, <em>reviewed with joy</em></h2>
+    <div class="rating-row">
+      <div class="rating-big">4.9</div>
+      <div><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="rating-count">28 Google Reviews</div></div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="review-text">"Not only did they have the item I was looking for, but their selection was vast and the prices were competitive. The admin was easy to work with &mdash; highly recommend for birthday catering!"</div>
+      <div class="review-author">Snehal <span class="review-date">&middot; Local Guide &middot; 1 year ago</span></div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="review-text">"I ordered 2 boxes of dozen cupcakes and couldn't be happier. Their admin was friendly, the checkout process was smooth, and the cupcakes were absolutely delicious!"</div>
+      <div class="review-author">Lin Pyi Maung <span class="review-date">&middot; 1 year ago</span></div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="review-text">"The menu showcased a variety of innovative bakes, blending bold flavours and beautiful presentation. The attentive service made the whole experience wonderful."</div>
+      <div class="review-author">Yuzong Soh <span class="review-date">&middot; 1 year ago</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="visit-header">
+    <div class="section-tag">Find Us</div>
+    <h2 class="section-title">Based in <em>Pasir Ris</em></h2>
+  </div>
+  <div class="visit-grid">
+    <div class="visit-card">
+      <div class="visit-icon">&#128205;</div>
+      <h4>Location</h4>
+      <p>Blk 476A Pasir Ris Drive 6<br>Singapore 511476<br>Drive-through available</p>
+    </div>
+    <div class="visit-card">
+      <div class="visit-icon">&#128336;</div>
+      <h4>Opening Hours</h4>
+      <p>Closed Mondays<br>Tue&ndash;Sun: Opens 9am<br>Call ahead to confirm</p>
+    </div>
+    <div class="visit-card">
+      <div class="visit-icon">&#128222;</div>
+      <h4>Contact Us</h4>
+      <p><a href="tel:+6590620540">9062 0540</a><br><a href="tel:+6590111511">9011 1511</a><br>Call or WhatsApp to order</p>
+    </div>
+    <div class="visit-card">
+      <div class="visit-icon">&#128230;</div>
+      <h4>Delivery</h4>
+      <p>No-contact delivery<br>available islandwide<br>Wheelchair-accessible venue</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div>
+    <h2>Ready to order your <em>freshly baked treats?</em></h2>
+    <p>Call or WhatsApp us &mdash; we're happy to help with any order, big or small.</p>
+    <div class="cta-actions">
+      <a href="tel:+6590620540" class="btn-primary">&#128222; Call 9062 0540</a>
+      <a href="tel:+6590111511" class="btn-outline">&#128222; Call 9011 1511</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">J &amp; Q Bakery Xperts <span>&middot; Pasir Ris</span></div>
+  <div class="footer-copy">&copy; 2025 J &amp; Q Bakery Xperts &middot; Blk 476A Pasir Ris Drive 6, Singapore</div>
+  <div class="footer-links"><a href="#menu">Menu</a><a href="#visit">Visit</a><a href="tel:+6590620540">Call</a></div>
+</footer>
+
+</body>
+</html>
